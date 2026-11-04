@@ -6,7 +6,7 @@ Claude Code **技能（Skills）** 目录。技能是挂载在 Claude Code 中�
 
 | 技能 | 触发方式 | 功能 |
 |------|----------|------|
-| [ai-testcase](ai-testcase/SKILL.md) | 关键词：用例、测试用例、测试文档、测试方案 | 生成本地 Markdown 用例；按固定飞书母版和必填信息交付测试文档 |
+| [ai-testcase](ai-testcase/SKILL.md) | 关键词：用例、测试用例、测试文档、测试方案 | 仅本地模式输出 Markdown；飞书模式按固定母版交付，不额外生成本地用例 |
 | [naming-convention](naming-convention/README.md) | 关键词：命名、重命名、规范审查... | 审查命名规范，给出改进建议 |
 | [project-explorer](project-explorer/README.md) | 关键词：读项目、接手项目、项目概览... | 两阶段扫描陌生仓库，输出完整项目概览报告 |
 
