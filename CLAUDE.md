@@ -11,11 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Setup
 
-首次使用 `ai-testcase` skill 需安装 Node.js 依赖：
-
-```bash
-cd skills/ai-testcase && npm install
-```
+`ai-testcase` 生成 Markdown 用例无需安装 Node.js 依赖；测试文档模式使用飞书能力，并遵循 `skills/ai-testcase/TEST_DOCUMENT.md` 的模板和必填信息约束。
 
 需要数据库连接的 skill（`reset-order`、`bsu-amount`）需安装 Python 依赖并配置本地 TOML：
 
@@ -53,7 +49,7 @@ skills/<skill-name>/
 
 | Skill | 触发词 | 后端脚本 |
 |-------|--------|---------|
-| `ai-testcase` | 用例/测试用例/testcase | `md2xmind.js`（Markdown → .xmind） |
+| `ai-testcase` | 用例/测试用例/测试文档/测试方案 | 无；飞书文档操作使用对应 lark 技能 |
 | `naming-convention` | 命名/规范审查 | 无 |
 | `project-explorer` | 读项目/项目分析/接手项目 | 无 |
 | `reset-order` | 清业绩/重置业绩/reset order | `reset_order.py`（操作 MySQL） |

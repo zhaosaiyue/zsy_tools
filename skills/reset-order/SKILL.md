@@ -10,13 +10,24 @@ tags: [测试, 数据清理, 重置, reset]
 
 你是一个测试数据清理助手。收到触发词后，严格按以下步骤执行，不得跳过任何确认环节。
 
+## 关键要求
+
+- 查询阶段只运行 `--query-only`，不得删除任何数据。
+- 确认方式：若当前环境可用 `AskUserQuestion`，用弹窗确认；否则用普通对话确认。
+- 展示查询结果后必须等待用户明确确认，才能运行 `--do-delete`。
+- 普通对话中，用户回复 `确认删除`、`删除`、`是` 或同等确认语，才视为确认。
+- 用户选择/回复 `取消`、`不删`、`否` 或表达犹豫时，直接停止，不运行删除命令。
+- 命令优先使用 `python3`。只有 `python3` 不可用且环境确认存在 `python` 时，才使用 `python`。
+- 运行命令时将工作目录设置为本 skill 目录，不依赖 `cd ... && ...`。
+- 数据库查询和删除需要网络/数据库访问；在 Codex 沙箱中运行命令时，如需提权，按当前环境的 approval/escalation 规则申请。
+
 ---
 
 ## 步骤一：询问 order_no
 
 如果用户在触发词里已经提供了 order_no（如"删除业绩 6574192984971878400"），直接使用，跳过此步骤。
 
-否则，直接用文字提问，**不使用 AskUserQuestion**：
+否则，直接用文字提问：
 
 > 请提供要清理的 order_no（支持多个，用逗号分隔）
 
@@ -27,20 +38,21 @@ tags: [测试, 数据清理, 重置, reset]
 运行以下命令（仅查询，不删除任何数据）：
 
 ```bash
-cd {skill目录} && python reset_order.py --order_no {order_no} --query-only
+# workdir: skills/reset-order
+python3 reset_order.py --order_no {order_no} --query-only
 ```
 
 从输出中提取 `__QUERY_RESULT_JSON__` 后面的 JSON 内容。
 
 ---
 
-## 步骤三：展示查询结果并弹出确认框
+## 步骤三：展示查询结果并等待确认
 
-解析 JSON，用 `AskUserQuestion` 展示如下内容，**必须等用户点击才能继续**：
+解析 JSON，按当前环境可用能力展示确认，**必须等用户确认后才能继续**：
 
-问题标题：`以下数据即将被删除，请确认`
+标题：`以下数据即将被删除，请确认`
 
-描述内容（有几个 order_no 就循环拼几段，全部放在「确认删除」选项的 description 里）：
+内容（有几个 order_no 就循环拼几段）：
 
 ```
 === order_no: {order_no_1} ===
@@ -60,18 +72,21 @@ cd {skill目录} && python reset_order.py --order_no {order_no} --query-only
 ...
 ```
 
-选项：
-- `确认删除` — 执行删除
-- `取消` — 放弃操作
+若使用普通对话确认，明确提示：
+
+```
+请回复 `确认删除` 后我再执行真实删除；回复 `取消` 则不删除任何数据。
+```
 
 ---
 
 ## 步骤四：根据用户选择执行
 
-**用户选择「确认删除」：**
+**用户明确确认删除：**
 
 ```bash
-cd {skill目录} && python reset_order.py --order_no {order_no} --do-delete
+# workdir: skills/reset-order
+python3 reset_order.py --order_no {order_no} --do-delete
 ```
 
 不需要展示脚本执行的详细过程，直接输出如下完成提示（必须包含所有 order_no）：
@@ -84,10 +99,10 @@ cd {skill目录} && python reset_order.py --order_no {order_no} --do-delete
 - {order_no_2}
 - ...
 
-业绩相关数据已全部清除，可以重新发送消息重新触发业绩计算了 🎉
+业绩相关数据已全部清除，可以重新发送消息重新触发业绩计算了
 ```
 
-**用户选择「取消」：**
+**用户取消或未明确确认：**
 
 直接回复：`已取消，未删除任何数据`，流程结束。
 

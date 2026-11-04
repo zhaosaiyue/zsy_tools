@@ -8,7 +8,7 @@
 
 | Skill | 触发词 | 说明 |
 |-------|--------|------|
-| [ai-testcase](skills/ai-testcase/) | 用例 / 出用例 / 测试用例 / testcase | 解析需求/技术文档，生成结构化测试用例，输出 `.md` + `.xmind` |
+| [ai-testcase](skills/ai-testcase/) | 用例 / 测试用例 / 测试文档 / 测试方案 | 生成 Markdown 用例，按固定母版与必填信息创建或更新飞书测试文档 |
 | [naming-convention](skills/naming-convention/) | 命名 / 重命名 / 规范审查 | 审查命名规范，或为新组件生成候选命名 |
 
 ## Tools
@@ -18,10 +18,6 @@
 | [json_tool](tools/json_tool/) | JSON 格式化/修复，支持 URL编码、Unicode、转义自动处理 | `python json_tool.py` |
 | [timestamp_converter.py](tools/timestamp_converter.py) | 时间戳与日期互转 | `python timestamp_converter.py` |
 
-## 初始化
+## 使用说明
 
-首次使用 `ai-testcase` 需安装 Node.js 依赖：
-
-```bash
-cd skills/ai-testcase && npm install
-```
+`ai-testcase` 支持仅本地用例、仅测试文档、用例＋测试文档三种模式。仅本地用例无需飞书地址；文档模式必须提供飞书目标位置、需求依据及用例内容和版本状态；允许先创建未评审草稿，环境和物料在执行前补齐，结果和结论在执行后填写。测试文档规则见 [TEST_DOCUMENT.md](skills/ai-testcase/TEST_DOCUMENT.md)。
